@@ -33,6 +33,7 @@ For detailed CLI usage, see [vercel-labs/skills](https://github.com/vercel-labs/
 | `change-risk-check` | Classifies change risk level, identifies likely failure modes, and suggests mitigations before merge or release. |
 | `implementation-summary` | Produces a concrete handoff summary of what was built, verified, and left as follow-up after completing a change. |
 | `repo-readme` | Improves README structure and clarity for practical onboarding — keeps command examples accurate and removes abstract filler. |
+| `bootstrap-project-docs` | Creates implementation-grounded engineering and onboarding docs with consistent domain terminology using a shared glossary. See [required companion skills](skills/bootstrap-project-docs/references/required-skills.md). |
 | `requirement-gap-check` | Maps each requirement to implementation evidence and surfaces unmet or ambiguous items before review or handoff. |
 | `extract-project-contributions` | Extracts source-grounded project contribution evidence from repositories or document artifacts for career workflows before any rewriting step. |
 | `bruno-api` | Generates or updates Bruno collections from backend source code for environment-level API validation. |

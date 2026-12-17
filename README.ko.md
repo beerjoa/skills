@@ -33,6 +33,7 @@ CLI 상세 사용법은 [vercel-labs/skills](https://github.com/vercel-labs/skil
 | `change-risk-check` | 머지 또는 릴리스 전에 변경 리스크 수준을 분류하고, 잠재적 장애 원인을 식별하며, 완화 방안을 제시합니다. |
 | `implementation-summary` | 변경 완료 후 무엇을 구현했고, 무엇을 검증했으며, 어떤 후속 작업이 남았는지를 구체적으로 요약합니다. |
 | `repo-readme` | 실용적인 온보딩을 위해 README 구조와 명확성을 개선합니다. 명령 예시는 정확하게 유지하고 추상적인 내용은 제거합니다. |
+| `bootstrap-project-docs` | 실제 구현을 바탕으로 초기 개발·온보딩 문서를 작성하고, 공통 용어집으로 도메인 용어를 통일합니다. [필수 스킬](skills/bootstrap-project-docs/references/required-skills.md)을 먼저 확인하세요. |
 | `requirement-gap-check` | 각 요구사항을 구현 근거와 매핑하고, 리뷰 또는 handoff 전에 미충족되거나 모호한 항목을 표면화합니다. |
 | `extract-project-contributions` | 경력 워크플로에서 재작성 전에 저장소나 문서 산출물에서 근거 기반 프로젝트 기여 데이터를 추출합니다. |
 | `bruno-api` | 백엔드 소스 코드를 기준으로 Bruno 컬렉션을 생성하거나 업데이트해 환경 단위 API 검증에 활용합니다. |
