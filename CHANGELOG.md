@@ -7,6 +7,16 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `git-commit-from-instructions` to resolve repository policies before staging, verify effective Git identities, and distinguish merge-message drafting from authorized commits.
+- Updated `bruno-api` to compare API contracts independently of route identities and preserve existing request files, shared variables, and custom settings during updates.
+- Added portable evaluation scenarios for commit safety and Bruno collection updates.
+
+### Fixed
+
+- Corrected Bruno environment block syntax, ordered smoke request layout, and filename collision handling.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added

@@ -36,8 +36,8 @@ CLI 상세 사용법은 [vercel-labs/skills](https://github.com/vercel-labs/skil
 | `bootstrap-project-docs` | 실제 구현을 바탕으로 초기 개발·온보딩 문서를 작성하고, 공통 용어집으로 도메인 용어를 통일합니다. [필수 스킬](skills/bootstrap-project-docs/references/required-skills.md)을 먼저 확인하세요. |
 | `requirement-gap-check` | 각 요구사항을 구현 근거와 매핑하고, 리뷰 또는 handoff 전에 미충족되거나 모호한 항목을 표면화합니다. |
 | `extract-project-contributions` | 경력 워크플로에서 재작성 전에 저장소나 문서 산출물에서 근거 기반 프로젝트 기여 데이터를 추출합니다. |
-| `bruno-api` | 백엔드 소스 코드를 기준으로 Bruno 컬렉션을 생성하거나 업데이트해 환경 단위 API 검증에 활용합니다. |
-| `git-commit-from-instructions` | 저장소별 커밋 규칙에 따라 커밋 메시지를 생성하고, staged 또는 에이전트가 작성한 변경사항만 커밋합니다. |
+| `bruno-api` | 백엔드 소스의 API 계약을 비교해 Bruno 컬렉션을 생성·갱신하고, 기존 요청과 공유 변수를 보존합니다. |
+| `git-commit-from-instructions` | 저장소별 커밋·머지 메시지 규칙을 적용하고 Git 작성자를 확인하며, 기존 staged 및 unstaged 변경사항을 보호합니다. |
 
 ## Related Docs
 

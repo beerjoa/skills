@@ -36,8 +36,8 @@ For detailed CLI usage, see [vercel-labs/skills](https://github.com/vercel-labs/
 | `bootstrap-project-docs` | Creates implementation-grounded engineering and onboarding docs with consistent domain terminology using a shared glossary. See [required companion skills](skills/bootstrap-project-docs/references/required-skills.md). |
 | `requirement-gap-check` | Maps each requirement to implementation evidence and surfaces unmet or ambiguous items before review or handoff. |
 | `extract-project-contributions` | Extracts source-grounded project contribution evidence from repositories or document artifacts for career workflows before any rewriting step. |
-| `bruno-api` | Generates or updates Bruno collections from backend source code for environment-level API validation. |
-| `git-commit-from-instructions` | Generates a compliant commit message from repository-specific instructions and commits only staged or agent-authored changes. |
+| `bruno-api` | Generates or safely updates Bruno collections from backend source code, comparing API contracts while preserving existing requests and shared variables. |
+| `git-commit-from-instructions` | Applies repository commit and merge-message policies, verifies Git identity, and protects existing staged and unstaged changes. |
 
 ## Related Docs
 
