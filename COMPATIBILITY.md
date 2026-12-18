@@ -35,18 +35,19 @@ Different agents may vary in:
 Design consequence:
 
 - `SKILL.md` remains the minimum guaranteed behavior layer
-- `references/`, `templates/`, and `scripts/` stay optional enhancement layers
+- `references/`, `templates/`, and `scripts/` are optional enhancement layers unless `SKILL.md` explicitly requires them
+- `bootstrap-project-docs` explicitly requires its bundled references and [three companion skills](skills/bootstrap-project-docs/references/required-skills.md); `domain-modeling` is credited as the glossary format source, not an additional dependency
 
 ## Graceful Degradation Rule
 
-If an environment ignores support files, the skill should still remain usable from:
+If an environment ignores optional support files, the skill should still remain usable from:
 
 - purpose
 - inputs
 - outputs
 - procedure
 
-all documented in `SKILL.md`.
+all documented in `SKILL.md`. If a required reference is unavailable, the skill should report the missing resource and follow its documented prerequisite handling rather than silently skip the required guidance.
 
 ## Practical Verification
 

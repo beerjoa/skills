@@ -43,7 +43,7 @@ Do not turn this repository into:
 
 Before publishing updates:
 
-- Does each skill still work from `SKILL.md` alone?
+- Does each skill work from `SKILL.md` alone or clearly identify its required references?
 - Does the wording preserve host workflow ownership?
-- Are support files optional reinforcement, not hard requirements?
+- Are any mandatory support files or companion skills explicitly declared, with missing prerequisites reported before work begins?
 - Is "adapt, do not replace" preserved in practical guidance?
