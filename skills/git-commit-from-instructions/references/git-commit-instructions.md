@@ -10,7 +10,7 @@ This guide is based on the [Conventional Commits](https://www.conventionalcommit
 
 - Keep `type`, `scope`, and footer tokens in Conventional Commits format.
 - Write message text in English when this instruction is selected.
-- If the user explicitly requests Korean, use the Korean instruction file instead.
+- Language selection, including explicit requests for another language and repository policy, follows `SKILL.md`. This guide only fills gaps that repository rules leave open.
 
 ## Basic Structure
 
