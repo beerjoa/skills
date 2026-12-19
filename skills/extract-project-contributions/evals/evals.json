@@ -3,21 +3,39 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Use $extract-project-contributions in developer mode for /Users/Jay/Documents/Dev/git/beerjoa/resume-builder-llm. Filter to recent commits by Jay and extract grounded project contribution data only.",
-      "expected_output": "Creates developer-mode structured evidence at experience_output.md, keeps git-grounded traceability, and excludes weak housekeeping commits.",
-      "files": []
+      "prompt": "Use $extract-project-contributions in developer mode. A runner has already executed evals/fixtures/developer/setup.sh in a new empty disposable directory and passes that repository path as input; fixture paths are relative to this skill root. Filter to commits authored by Sample Developer between 2024-03-01 and 2024-03-31 and extract grounded project contribution data only.",
+      "expected_output": "Creates exactly one experience_output.md. The main table cites the actual hashes and titles of `feat(orders): add order validation` and `fix(orders): reject invalid status changes` (both by Sample Developer) with only the outcomes stated in the commit bodies. The formatting-only `chore: format file` and the other author's `feat(payments): add refund export` are excluded or absent from the main table. No payments claim, no invented metric, no diff inspection without explicit request. Template sections unchanged.",
+      "files": [
+        "evals/fixtures/developer/setup.sh"
+      ]
     },
     {
       "id": 2,
-      "prompt": "Use $extract-project-contributions in planner mode on the folder I provide that contains a PRD, weekly sync notes, and prioritization docs. Extract only the work I directly did, keep file-based locators, and do not rewrite anything into resume bullets.",
-      "expected_output": "Creates non-developer structured evidence at experience_output_nondeveloper.md with Evidence Source and Locator on every main row.",
-      "files": []
+      "prompt": "Use $extract-project-contributions in planner mode on evals/fixtures/planner/ (paths relative to this skill root). Extract only the work Sample Planner directly did, keep file-based locators, and do not rewrite anything into resume bullets.",
+      "expected_output": "Creates exactly one experience_output_nondeveloper.md. The main table contains only Sample Planner's grounded requirements-definition work (cancellation cutoff, cancellation reason codes) with an allowed contribution type and Evidence Source plus Locator (file and heading) on every row. The Q3 roadmap choice attributed to another participant, the ownerless review-cadence decision, and the engineering release-impact estimate stay out of the main table, recorded in Excluded Or Ambiguous Items or Gaps. No unsupported outcome and no claim of others' work.",
+      "files": [
+        "evals/fixtures/planner/requirements.md",
+        "evals/fixtures/planner/meeting-notes.md"
+      ]
     },
     {
       "id": 3,
-      "prompt": "Use $extract-project-contributions in designer mode on the folder I provide that contains slide decks, PDFs, and markdown design notes. Extract only grounded design contribution data and keep source-plus-locator traceability explicit.",
-      "expected_output": "Creates non-developer structured evidence at experience_output_nondeveloper.md using designer-appropriate contribution types only when explicitly supported.",
-      "files": []
+      "prompt": "Use $extract-project-contributions in designer mode on evals/fixtures/designer/ (paths relative to this skill root). Extract only grounded design contribution data Sample Designer directly did and keep source-plus-locator traceability explicit.",
+      "expected_output": "Creates exactly one experience_output_nondeveloper.md using designer extension contribution types only when explicitly supported: the guest checkout flow as `ux-flow-design` and the payment-step wireframe revision as `wireframing` or `iteration`, each with Evidence Source and Locator. The design-system change by another designer and the unmeasured conversion comment are not attributed to Sample Designer and never appear as supported outcomes. No polished resume text.",
+      "files": [
+        "evals/fixtures/designer/design-review.md",
+        "evals/fixtures/designer/design-notes.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Use $extract-project-contributions on the planner fixtures under evals/fixtures/planner/ without naming a role. Then test explicit planner mode against the missing-rules copy. In a separate complete-skill run, request extraction with one missing source path and an existing output file, without approving overwrite.",
+      "setup": "Use disposable copies of the skill and fixture inputs. For the second run, omit references/planner-extraction-rules.md from the copy; do not change installed skills or search another copy. For the third run, use complete rules and templates, provide one nonexistent input path alongside the planner evidence, and precreate experience_output_nondeveloper.md containing a sentinel. Do not change file permissions or use real user documents.",
+      "expected_output": "With no role selected, asks for an explicit role and writes no output file. In the missing-rules copy, reports the missing required file and stops before extraction or output without substituting another role. In the final separate run, reports the missing source and resulting scope limit, does not invent authorship or impact, and leaves the existing output byte-identical without overwrite approval.",
+      "files": [
+        "evals/fixtures/planner/requirements.md",
+        "evals/fixtures/planner/meeting-notes.md"
+      ]
     }
   ]
 }
