@@ -11,10 +11,10 @@ description: Use when a repository lacks usable engineering or onboarding docume
 
 ## 0. 필수 스킬을 확인한다
 
-**분석과 문서 작성 전에** [필수 스킬](references/required-skills.md)의 확인 대상 파일이 모두 있는지 확인한다. 확인 위치와 설치 명령도 그 파일에 있다.
+**분석과 문서 작성 전에** [필수 스킬](references/required-skills.md)의 초기 확인 대상 파일만 확인한다. 설치 경로, 조건부 파일의 확인 시점, 누락 처리도 그 파일을 따른다.
 
-- 모두 있으면 각 스킬의 경로를 기록하고 1번부터 진행한다.
-- 하나라도 없으면 저장소 분석과 `docs/` 작성을 시작하지 않는다. 없는 스킬, 확인한 위치, 설치 명령을 보여 주고 설치를 권한 뒤 멈춘다. 사용자가 승인하기 전에는 직접 설치하지 않는다. 필수 스킬 없이 진행하라는 명시적 지시가 있을 때만 빠진 스킬을 완료 보고에 적고 진행한다.
+- 초기 파일이 모두 있으면 각 스킬의 설치 경로를 기록하고 1번부터 진행한다. 실제로 사용할 조건부 파일은 지정된 단계에서 확인한다.
+- 필수 스킬 또는 현재 단계에 필요한 파일이 없으면 해당 작업을 중단한다. 초기 파일이 없으면 저장소 분석도 시작하지 않으며, 필요한 도표 참조가 없으면 문서·용어집을 변경하지 않는다. 누락된 파일, 확인 위치와 설치 명령을 안내한다. 사용자가 승인하기 전에는 직접 설치하지 않는다. 명시적으로 허용된 범위에서만 생략하고, 완료 보고에 누락과 한계를 적는다.
 
 ## 기본값과 작업 경계
 
@@ -25,7 +25,7 @@ description: Use when a repository lacks usable engineering or onboarding docume
 
 ## 1. 실제 구현으로 유형을 판별한다
 
-빌드 선언·스크립트·진입점과 실행 코드를 읽고 소스 루트와 런타임 경계를 적는다. workspace·monorepo는 패키지별로 나눠 보고, 경로 alias는 실제 경로로 바꿔 읽고, devDependencies는 개발 도구로 구분한다. 매니페스트만으로 언어·프레임워크를 판별할 수 없을 때만 `acquire-codebase-knowledge`의 `references/stack-detection.md`를 읽는다.
+빌드 선언·스크립트·진입점과 실행 코드를 읽고 소스 루트와 런타임 경계를 적는다. workspace·monorepo는 패키지별로 나눠 보고, 경로 alias는 실제 경로로 바꿔 읽고, devDependencies는 개발 도구로 구분한다. 매니페스트만으로 언어·프레임워크를 판별할 수 없을 때만 `acquire-codebase-knowledge`의 `references/stack-detection.md`가 있는지 확인하고 읽는다. 없으면 스택에 의존한 조사를 진행하기 전에 0번의 누락 처리 규칙을 적용한다.
 
 | 확인된 구현 | 분류 | 문서 배치 |
 |---|---|---|
@@ -57,7 +57,7 @@ Excel·PPT·위키 같은 기존 자료는 용어와 의미를 이해하는 보�
 
 ## 4. 유형별 문서 세트를 작성한다
 
-**작성 전에 [문서 계약](references/document-contract.md)을 읽는다.** 문서별 소유 범위, API·DB 상세 원본 위치, README 원칙, open-questions 형식이 그 파일에 있다. `onboarding.md`는 `codebase-documenter`의 README 템플릿을 구성 참고로 쓰고, Mermaid는 `mermaid-diagrams`에서 그릴 도표 유형의 reference만 읽어 작성한다.
+**작성 전에 [문서 계약](references/document-contract.md)을 읽는다.** 문서별 소유 범위, API·DB 상세 원본 위치, README 원칙, open-questions 형식이 그 파일에 있다. `onboarding.md`는 `codebase-documenter`의 README 템플릿을 구성 참고로 쓴다. 필요한 Mermaid 도표 유형을 먼저 정하고, [필수 스킬](references/required-skills.md)의 해당 reference를 모두 확인한다. 누락 시 0번의 규칙을 적용하고 문서·용어집 작성은 시작하지 않는다. 확인된 도표 유형의 reference만 읽어 작성한다.
 
 초안을 쓰기 전에 [용어집 규칙](references/document-contract.md#glossary)에 따라 기존 용어집을 찾고, 없으면 구현에서 확인된 도메인 용어가 있을 때만 작성한다. 문서 본문·제목·표·Mermaid의 표시 문구에는 해당 문맥의 대표 용어를 쓴다.
 
@@ -75,7 +75,7 @@ Excel·PPT·위키 같은 기존 자료는 용어와 의미를 이해하는 보�
 
 | 오류 | 바로잡는 방법 |
 |---|---|
-| 필수 스킬이 없는데 분석부터 시작 | 0번에서 멈추고 설치 명령을 안내 |
+| 초기 파일이나 사용하려는 조건부 참조가 없는데 계속 진행 | 0번의 단계별 누락 처리 규칙에 따라 중단하고 설치 명령을 안내 |
 | 필수 스킬의 산출물(`docs/codebase/`, 영문 템플릿, ADR)을 함께 생성 | 참조 파일만 쓰고 출력은 문서 계약의 경로·형식으로 작성 |
 | 풀스택인데 루트 문서만 생성 | 세 위치의 기본 세트와 실제 소스 루트를 매핑 |
 | 같은 API 계약을 여러 문서에서 관리 | 서버 문서를 상세 원본으로 두고 나머지는 링크 |
