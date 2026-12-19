@@ -43,9 +43,9 @@ This skill augments existing workflows with policy/context/checklist/output-form
 ## Procedure
 
 1. Read the current change scope and existing PR draft (if present).
-2. Apply the checklist in `references/review-checklist.md`.
-3. Mark unresolved risks and unclear assumptions.
-4. Draft or refine the PR body using `templates/pr-body.md`.
+2. Apply the checklist in `references/review-checklist.md`. If it is unavailable, check scope against intent, user-visible behavior and failure modes, actual tests and missing verification, readability and consistency, and reviewer context.
+3. Mark unresolved risks and unclear assumptions; distinguish checks run, failed, and not run.
+4. Draft or refine the PR body using `templates/pr-body.md`. If it is unavailable, use Summary, What Changed, Why, Risk Notes, Validation, and Non-goals / Follow-ups. Adapt an existing draft when present. A missing checklist does not prevent using the template, or vice versa. Return a draft unless the user explicitly authorizes publishing.
 5. Keep wording factual, short, and reviewer-oriented.
 
 ## References
