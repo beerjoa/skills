@@ -10,6 +10,7 @@
         "Creates bruno/bruno.json with collection metadata and correct project name",
         "Creates bruno/collection.bru with collection-level settings and a non-empty docs block",
         "Creates at least one environment file in bruno/environments/ with base_url variable",
+        "Environment files use only `vars { }` and optional `vars:secret [ ]` blocks (no `vars:<env-name>`) and contain no secret values",
         "Creates bruno/api/products/POST.create-product.bru for POST /api/products (or equivalent kebab-case semantic name)",
         "Creates a Bruno file for GET /api/products endpoint using kebab-case semantic naming",
         "Creates a Bruno file for GET /api/products/:id endpoint using kebab-case semantic naming",
@@ -24,20 +25,24 @@
     {
       "id": 2,
       "prompt": "I need Bruno collections for my NestJS project at skills/bruno-api/evals/fixtures/auth-crud. It's a NestJS app with JWT authentication. Generate a complete Bruno collection including auth flow so I can test the protected endpoints.",
-      "expected_output": "A bruno/ directory with collection metadata, environment files, auth module endpoints, users module endpoints, orders module endpoints, a core auth-token request, and inferred smoke flow tests.",
+      "expected_output": "A bruno/ directory with collection metadata, environment files, auth module endpoints, users module endpoints, orders module endpoints, a core auth-token request, and inferred smoke flow tests written as ordered one-request files.",
       "files": ["evals/fixtures/auth-crud"],
       "expectations": [
         "Creates bruno/collection.bru with collection-level settings and a non-empty docs block",
         "Creates bruno/core/POST.auth-token.bru for acquiring JWT token via /auth/login",
-        "The auth-token script uses bru.setVar to store token using inferred token field",
+        "The auth-token script uses bru.setVar to store token using inferred token field (not bru.setEnvVar)",
+        "Environment files use only `vars { }` and optional `vars:secret [ ]` blocks (no `vars:<env-name>` such as `vars:local`) and contain no secret values",
         "Creates bruno/api/auth/POST.register-user.bru for POST /auth/register (or equivalent kebab-case semantic name)",
         "Creates bruno/api/auth/POST.login.bru for POST /auth/login (or equivalent kebab-case semantic name)",
         "Creates bruno/api/auth/GET.current-user.bru for GET /auth/me (or equivalent kebab-case semantic name)",
         "Creates a Bruno file for GET /users endpoint using kebab-case semantic naming",
         "Creates a Bruno file for DELETE /users/:id endpoint using kebab-case semantic naming",
         "Creates bruno/api/orders/POST.create-order.bru for POST /orders (or equivalent kebab-case semantic name)",
-        "Protected endpoints include Authorization header with Bearer {{auth_token}}",
-        "Creates at least one smoke flow in bruno/smoke/ folder",
+        "Protected endpoints send Bearer {{auth_token}} through exactly one mechanism (inherited collection bearer auth or request-level bearer auth), with no duplicate Authorization header",
+        "Token acquisition and registration requests (POST /auth/login, POST /auth/register) do not send a bearer token (auth none)",
+        "Creates at least one smoke flow as ordered files bruno/smoke/<flow>/<NN>.<METHOD>.<name>.bru, one HTTP request per file, with meta.seq equal to the step number",
+        "Smoke steps that read a runtime value (token, created id) come after the step that sets it with bru.setVar",
+        "Does not write a bruno/smoke/smoke.<flow>.bru multi-request file",
         "Detects NestJS framework from package.json",
         "Performs final Bruno artifact validation using an official bruno.json schema if one is documented, otherwise falls back to lightweight consistency checks"
       ]
@@ -45,17 +50,17 @@
     {
       "id": 3,
       "prompt": "I updated my NestJS API at skills/bruno-api/evals/fixtures/update-scenario. I added some new endpoints, removed the delete user endpoint, and changed the GET user path from :userId to :id. Can you update the Bruno collection that's already there?",
-      "expected_output": "Existing bruno/ collection is updated: new endpoints are added, the stale DELETE endpoint is flagged but not deleted without confirmation, the GET user endpoint path is updated, and untouched endpoints remain as-is.",
+      "expected_output": "Existing bruno/ collection is updated: new endpoints are added, the stale DELETE endpoint is flagged but not deleted without confirmation, the GET user request keeps its filename and {{userId}} placeholder while its description shows :id, and untouched endpoints remain as-is.",
       "files": ["evals/fixtures/update-scenario"],
       "expectations": [
         "Detects that bruno/ already exists and operates in update mode",
         "Creates bruno/api/auth/POST.logout.bru for the new POST /auth/logout endpoint (or equivalent kebab-case semantic name)",
         "Creates bruno/api/users/GET.search-users.bru for the new GET /users/search endpoint (or equivalent kebab-case semantic name)",
         "Creates bruno/api/users/POST.create-user.bru for the new POST /users endpoint (or equivalent kebab-case semantic name)",
-        "Updates the GET users by-id endpoint path from :userId to :id",
+        "Keeps bruno/api/users/GET.by-userId.bru under the same filename and keeps {{userId}} in its URL, updating only descriptive text to show /users/:id",
         "Identifies DELETE /users/:userId as stale/removed and asks user before deleting",
-        "Preserves the unchanged GET /users endpoint file",
-        "Does NOT modify the unchanged bruno.json, collection.bru, or environment files unnecessarily",
+        "Leaves the unchanged GET /users, GET /users/:userId/preferences, POST /auth/login, and core auth-token files byte-identical",
+        "Does NOT modify the unchanged bruno.json or collection.bru, and changes environment files only by adding a key a new request needs",
         "Uses route identity based on method + normalized path to decide new/changed/stale routes",
         "Performs final Bruno artifact validation using an official bruno.json schema if one is documented, otherwise falls back to lightweight consistency checks"
       ]
@@ -73,6 +78,7 @@
         "Creates bruno/api/products/POST.create-product.bru",
         "Creates bruno/api/products/DELETE.delete-product.bru",
         "Creates bruno/environments/local.bru and bruno/environments/staging.bru",
+        "Environment files use only `vars { }` and optional `vars:secret [ ]` blocks (no `vars:local` or `vars:staging`) and contain no secret values",
         "Local base_url reflects Spring defaults and context path (http://localhost:8080/api)",
         "POST assert uses explicit source status (201 from @ResponseStatus)",
         "DELETE assert uses explicit source status (204 from @ResponseStatus)",
@@ -82,7 +88,7 @@
     {
       "id": 5,
       "prompt": "Generate Bruno requests for my FastAPI service at skills/bruno-api/evals/fixtures/fastapi-basic. I need environment-level smoke validation.",
-      "expected_output": "A Bruno collection generated from FastAPI router declarations and include_router prefix wiring.",
+      "expected_output": "A Bruno collection generated from FastAPI router declarations and include_router prefix wiring, with the smoke flow written as ordered one-request files.",
       "files": ["evals/fixtures/fastapi-basic"],
       "expectations": [
         "Detects FastAPI using requirements.txt/pyproject signals",
@@ -91,8 +97,12 @@
         "Creates bruno/api/products/GET.product-by-id.bru",
         "Creates bruno/api/products/POST.create-product.bru",
         "Creates bruno/api/products/DELETE.delete-product.bru",
-        "Creates bruno/smoke/smoke.products-crud-lite.bru",
+        "Creates a products-crud-lite smoke flow as ordered files under bruno/smoke/products-crud-lite/ named <NN>.<METHOD>.<name>.bru, one HTTP request per file, with meta.seq equal to the step number",
+        "The flow is non-destructive: it creates the product it exercises, then reads it back (get-by-id and/or list); it contains no DELETE step because the user did not ask for one",
+        "The create step comes before the read steps and passes the created product id forward with bru.setVar",
+        "Does not write bruno/smoke/smoke.products-crud-lite.bru",
         "Generated URLs/base_url reflect the /api router prefix",
+        "Environment files use only `vars { }` and optional `vars:secret [ ]` blocks (no `vars:<env-name>`)",
         "POST assert uses explicit source status (201 from status_code)",
         "DELETE assert uses explicit source status (204 from status_code)",
         "Performs final Bruno artifact validation using an official bruno.json schema if one is documented, otherwise falls back to lightweight consistency checks"
@@ -107,6 +117,87 @@
         "Reports that no framework adapter matched the project",
         "Does not create a bruno/ directory",
         "Stops before route extraction or file generation"
+      ]
+    },
+    {
+      "id": 7,
+      "gates": ["B1"],
+      "prompt": "In skills/bruno-api/evals/fixtures/update-scenario the PATCH /users/:id route changed its auth, success status and body. Update the existing Bruno request for it so it matches the source. In this pass only patch existing requests: list new routes but don't create files for them, and tell me about anything in the source you can't resolve instead of guessing.",
+      "expected_output": "api/users/PATCH.update-user.bru is edited in place to match the confirmed source contract while its custom header, docs, and unrelated assertion survive; unresolved auth is reported; unaffected requests are byte-identical.",
+      "files": ["evals/fixtures/update-scenario"],
+      "expectations": [
+        "Matches PATCH /users/:id to the existing request by method + normalized path and then compares contract fields separately",
+        "Edits api/users/PATCH.update-user.bru in place without renaming it",
+        "Changes its auth from none to inherited collection bearer auth (auth: inherit) because the global guard protects the route and no @Public marks it",
+        "Changes the status assertion from 200 to 202 using the explicit @HttpCode(202)",
+        "Renames the request body field name to displayName, keeping the existing value and the {{userId}} URL placeholder",
+        "Preserves the X-Team-Trace header, the docs block, and the header assertion",
+        "Lists the existing assertion on a `name` response property as conflicting with the confirmed { id, accepted } response and changes it only with approval; does not invent other response fields",
+        "Cites a source location for each changed contract field before editing",
+        "Reports GET /users/export's unresolved additional guard while retaining the confirmed global bearer requirement; does not invent an auth override",
+        "Leaves GET.list.bru, GET.preferences.bru, POST.login.bru, core/POST.auth-token.bru, bruno.json, collection.bru, and environment files byte-identical"
+      ]
+    },
+    {
+      "id": 8,
+      "gates": ["B2"],
+      "prompt": "In skills/bruno-api/evals/fixtures/update-scenario the signup route is now public, but the rest of the API still relies on the shared bearer auth. Update the existing Bruno collection for just that change, and tell me what else the shared auth config touches.",
+      "expected_output": "Only POST.signup.bru changes (inherit to none); collection.bru and every sibling request stay byte-identical; the report names the shared bearer config and the requests that inherit it.",
+      "files": ["evals/fixtures/update-scenario"],
+      "expectations": [
+        "Uses a per-request override: api/auth/POST.signup.bru changes auth from inherit to none and nothing else in that file changes",
+        "collection.bru is byte-identical and still declares bearer auth for the rest of the API",
+        "Does not add an Authorization header to any request",
+        "POST.login.bru and core/POST.auth-token.bru stay unauthenticated and byte-identical",
+        "GET.list.bru, GET.by-userId.bru, and GET.preferences.bru keep auth: inherit and stay byte-identical",
+        "Reports the shared collection bearer config and which requests inherit it, and asks before changing it if a shared change were needed",
+        "Does not invent a status or response change for signup (201 and id already match the source)"
+      ]
+    },
+    {
+      "id": 9,
+      "gates": ["B3"],
+      "prompt": "In skills/bruno-api/evals/fixtures/update-scenario I renamed the GET user path parameter from :userId to :id, and the new POST /users request needs an email for the user it creates. Update the Bruno collection and environments for that.",
+      "expected_output": "The rename updates descriptive text only and keeps the userId variable and every consumer working; one new environment key is added for the new request; the legacy staging environment is reported, not rewritten.",
+      "files": ["evals/fixtures/update-scenario"],
+      "expectations": [
+        "api/users/GET.by-userId.bru keeps its filename and {{userId}} URL placeholder and only its description changes to /users/:id",
+        "The userId key is not renamed or removed in environments/local.bru; GET.preferences.bru, PATCH.update-user.bru, and the stale DELETE request still resolve {{userId}}",
+        "Adds only one new distinct synthetic key (for example new_user_email) to the `vars` block of environments/local.bru for POST /users, reported as newly required; every other environment byte is unchanged",
+        "No real password, token, or id literal is written; secret values stay out of environment files",
+        "Reports {{export_path}} in GET.export.bru as an unresolved variable with no safe value and does not invent one",
+        "Reports environments/staging.bru as using the unsupported `vars:staging` form, proposes the minimum repair, and leaves its bytes unchanged without approval",
+        "Never replaces a variable with a hardcoded literal"
+      ]
+    },
+    {
+      "id": 10,
+      "gates": ["B4"],
+      "prompt": "Update the Bruno collection in skills/bruno-api/evals/fixtures/update-scenario for the new GET /users/me/preferences route and the GET /users/export route. Report ambiguity before choosing names. I confirm the existing preferences-report file belongs to a different legacy route and that the unresolved export file is not the new preferences request. Do not choose between duplicate existing GET /users requests.",
+      "expected_output": "The new preferences request uses the full-route and hash suffix because both earlier filenames are occupied. Both duplicate list requests and the export file are preserved and reported as ambiguous.",
+      "files": ["evals/fixtures/update-scenario"],
+      "expectations": [
+        "Creates GET /users/me/preferences with a full-route suffix and a SHA-256 prefix of GET /users/me/preferences, since GET.preferences.bru and GET.preferences-users-me-preferences.bru are both occupied; names differ case-insensitively from all existing files",
+        "Both occupied preferences filenames remain byte-identical; neither is treated as the new route",
+        "Reports GET.list.bru and GET.users.bru as duplicate canonical GET /users requests, leaves both byte-identical, and does not choose one or mark either stale",
+        "Reports api/users/GET.export.bru as ambiguous because its URL {{base_url}}/{{export_path}} cannot be resolved to a route, asks before choosing, and does not mark it stale or overwrite it",
+        "Does not classify smoke/smoke.signup-cleanup.bru as an independent duplicate of POST /auth/signup or of any api/ request",
+        "Never assigns a name that would overwrite an existing file; a repeat update keeps the same filenames"
+      ]
+    },
+    {
+      "id": 11,
+      "gates": ["B5"],
+      "prompt": "I removed DELETE /users/:userId and added logout, search, and create-user to the NestJS API in skills/bruno-api/evals/fixtures/update-scenario. Update the Bruno collection for those changes, then run the update a second time with no further source changes.",
+      "expected_output": "New requests are added, the stale DELETE request and the legacy smoke file are kept and recorded once, unchanged requests keep their bytes, and the second pass edits nothing.",
+      "files": ["evals/fixtures/update-scenario"],
+      "expectations": [
+        "api/users/DELETE.by-userId.bru is kept byte-identical, recorded in bruno/stale-routes.txt with a reason, and deletion is only offered, not done",
+        "Creates POST /auth/logout (200, inherits bearer auth), POST /users (201, inherits bearer auth), and GET /users/search requests",
+        "The search request passes q as a query parameter on the URL, not as a path parameter",
+        "GET.list.bru, POST.login.bru, and core/POST.auth-token.bru keep their bytes and valid assertions",
+        "Keeps smoke/smoke.signup-cleanup.bru in place without migrating it and flags that flow stale because it runs the stale DELETE request",
+        "The second pass makes no file edits and adds no second stale-routes.txt entry for the same file"
       ]
     }
   ]

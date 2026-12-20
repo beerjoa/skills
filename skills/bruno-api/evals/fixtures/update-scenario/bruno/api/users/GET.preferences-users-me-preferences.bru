@@ -1,0 +1,17 @@
+meta {
+  name: GET preferences report
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{base_url}}/users/legacy/preferences-report
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("preferences report responds", function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -43,10 +43,10 @@ This skill augments existing workflows with policy/context/checklist/output-form
 ## Procedure
 
 1. Capture repo goal and non-goals.
-2. Apply section guidance from `references/readme-sections.md`.
-3. Keep command examples minimal and accurate.
+2. Apply section guidance from `references/readme-sections.md`. If unavailable, use applicable sections in this order: title and purpose, scope/non-goals, quick start, usage, features or skill catalog, interoperability and compatibility, and optional contribution notes. Adapt existing README content rather than replacing unrelated sections.
+3. Keep command examples minimal and accurate. Check commands, paths, and prerequisites against actual manifests, scripts, and configuration; omit unsupported commands. Distinguish source inspection from commands actually executed.
 4. Prioritize practical usage over abstract architecture language.
-5. Verify naming and terminology consistency.
+5. Verify naming and terminology consistency, using the project's existing glossary when available.
 
 ## References
 

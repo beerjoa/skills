@@ -17,3 +17,10 @@ headers {
 body:json {
   { "email": "{{test_user_email}}", "password": "{{test_user_password}}" }
 }
+
+tests {
+  test("signup returns 201 and a user id", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body).to.have.property('id');
+  });
+}

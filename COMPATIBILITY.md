@@ -36,7 +36,9 @@ Design consequence:
 
 - `SKILL.md` remains the minimum guaranteed behavior layer
 - `references/`, `templates/`, and `scripts/` are optional enhancement layers unless `SKILL.md` explicitly requires them
-- `bootstrap-project-docs` explicitly requires its bundled references and [three companion skills](skills/bootstrap-project-docs/references/required-skills.md); `domain-modeling` is credited as the glossary format source, not an additional dependency
+- `bootstrap-project-docs` explicitly requires its bundled references and [three companion skills](skills/bootstrap-project-docs/references/required-skills.md), with conditional reference checks by stage; `domain-modeling` is credited as the glossary format source, not an additional dependency
+- `extract-project-contributions` requires the rule and template files for its selected role; missing files are reported before extraction
+- `change-risk-check`, `pr-self-review`, `implementation-summary`, and `repo-readme` provide minimal inline fallbacks when optional support files cannot be read
 
 ## Graceful Degradation Rule
 

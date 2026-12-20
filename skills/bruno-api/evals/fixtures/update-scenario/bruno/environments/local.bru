@@ -1,6 +1,9 @@
-vars:local {
+vars {
   base_url: http://localhost:3000
-  auth_token: ""
-  test_user_email: "test@example.com"
-  test_user_password: "Test1234!"
+  userId: synthetic-user-42
+  test_user_email: user@example.invalid
 }
+
+vars:secret [
+  test_user_password
+]

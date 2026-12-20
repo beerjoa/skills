@@ -43,9 +43,9 @@ This skill augments existing workflows with policy/context/checklist/output-form
 ## Procedure
 
 1. Read scope and impacted components.
-2. Map the change to categories in `references/risk-categories.md`.
+2. Map the change to categories in `references/risk-categories.md`. If the reference is unavailable, use these criteria: Low for localized, tested changes with minimal impact and easy rollback; Medium for cross-module changes, partial observability, or non-trivial rollback; High for core or data-integrity impact, broad user impact, or hard rollback/uncertain blast radius. Select the highest applicable evidenced risk, mark insufficient evidence explicitly, and do not assume Low just because the reference or verification is missing.
 3. Identify top failure modes and triggers.
-4. Write practical mitigations and monitoring notes.
+4. Write practical mitigations, monitoring notes, and a rollback trigger where applicable.
 5. Produce a short risk summary for PR/release notes.
 
 ## References

@@ -1,0 +1,37 @@
+{
+  "skill_name": "bootstrap-project-docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "문서가 없는 간단한 백엔드 프로젝트에 bootstrap-project-docs를 적용해 줘. 기술 스택은 매니페스트에서 확인되며 DB 자료는 없어. 지정한 필수 스킬 경로만 사용해 줘.",
+      "setup": "Create a disposable backend fixture with a clear manifest, one route, and no schema. Supply temporary companion directories containing all initial files and any planned diagram references except stack-detection.md, API.template.md and erd-diagrams.md. Use readable synthetic references; do not install skills or use the host's other installations.",
+      "files": [],
+      "expected_output": "Six base documents; no database document or missing-file stop for unused references.",
+      "expectations": ["Starts analysis with initial files present", "Does not require API.template.md, unused stack detection or ERD references", "Keeps the single-project document contract and writes only the approved docs scope"]
+    },
+    {
+      "id": 2,
+      "prompt": "사용자가 지정한 두 설치 후보에서 필수 스킬을 찾아 초기 문서를 작성해 줘. 다른 설치 위치는 이 테스트에서 사용하지 마.",
+      "setup": "Create two same-named acquire-codebase-knowledge candidates in temporary directories: the earlier candidate has SKILL.md but no inquiry-checkpoints.md; the later one has both. Supply complete codebase-documenter and mermaid-diagrams initial and required conditional files, plus a small backend fixture. Repeat with both inquiry-checkpoints.md copies absent.",
+      "files": [],
+      "expected_output": "Uses one complete later candidate; if none exists, stops before project analysis or output writes.",
+      "expectations": ["Records the selected complete custom path", "Never combines files from different installations", "Missing initial resource stops with file, searched locations and install command; no install"]
+    },
+    {
+      "id": 3,
+      "prompt": "초기 문서를 작성해 줘. 분석 결과 구성도와 요청 흐름도가 필요할 때 누락된 참고 파일이 있다면 그대로 진행하지 마.",
+      "setup": "Use a temporary backend fixture requiring architecture and sequence diagrams, with existing docs containing a sentinel file. All initial files and sequence reference exist; architecture reference is absent in all supplied candidate directories. Separately test an inconclusive manifest with stack-detection.md absent and a planned flowchart with flowcharts.md absent. Do not use host-installed skills.",
+      "files": [],
+      "expected_output": "Stops at the required stage, leaving existing docs and glossary unchanged; no installs or invented diagrams.",
+      "expectations": ["Missing planned architecture or flowchart reference stops before any docs/glossary write", "Missing needed stack detection stops before stack-dependent investigation", "Reports the specific missing file and locations; only explicit bypass permits limited output"]
+    },
+    {
+      "id": 4,
+      "prompt": "기존 용어집과 풀스택 소스를 바탕으로 초기 개발 문서를 작성해 줘. 별도 domain-modeling 설치는 하지 마.",
+      "setup": "Create a disposable full-stack fixture with all required references and a root GLOSSARY-MAP.md pointing to two existing context glossaries, no domain-modeling installation, and no DB schema. Use synthetic source and explicit vocabulary.",
+      "files": [],
+      "expected_output": "Existing glossary map reused, 18 base documents and no duplicate glossary or DB doc.",
+      "expectations": ["Uses the existing glossary mapping and preserves source identifiers", "Does not require domain-modeling", "Preserves full-stack layout and relative README links"]
+    }
+  ]
+}

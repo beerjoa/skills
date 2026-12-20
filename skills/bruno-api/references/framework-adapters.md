@@ -25,10 +25,11 @@ interface FrameworkAdapter {
 
 interface Route {
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS'
-  path: string                // e.g. /users/:id
+  path: string                // e.g. /users/:id, effective prefix included exactly once
   module: string              // e.g. users, auth
   handlerName: string         // e.g. findAll, createUser
-  authRequired: boolean       // Does this route require authentication?
+  authRequired: boolean | 'unknown' // 'unknown' = guard not statically resolvable; never guess
+  source: string              // file:line, cited for each changed fact in Confirm
   statusCodeHint?: number     // e.g. 201 from @HttpCode / @ResponseStatus
   requestBody?: {             // For POST/PUT/PATCH
     fields: { name: string; type: string; required: boolean }[]
@@ -83,13 +84,15 @@ interface EnvHint {
    - Combine with controller base path: `/users` + `/:id` → `/users/:id`
    - Extract method parameter decorators:
      - `@Param('id')` → path param `id`
-     - `@Query('page')` → query param `page`
+     - `@Query('page')` → query param `page` (a `@Param('q')` for a name that is not in the path is not a path param; report it)
      - `@Body()` → request body exists
    - Determine auth requirement:
      - Check for `@UseGuards()` decorator at method or class level
      - Check for global guards (`APP_GUARD` in module providers)
      - Check for custom auth guards (class extends `AuthGuard` or `AuthGuard('jwt')`)
-     - Check for common NestJS auth patterns like `@Public()` decorator (negation of auth)
+     - Check whether a public-route decorator such as `@Public()` sets metadata actually consumed by a guard as an authentication bypass
+   - Read the guard's code before trusting it: confirm it checks the metadata key the `@Public()` decorator sets and actually enforces a credential (for example rejects a request whose `Authorization` header is not a Bearer token). A guard whose `canActivate` unconditionally returns `true` enforces nothing — report what a guard enforces, never its presence alone
+   - A guard built at runtime (factory call, dynamic provider) is `authRequired: 'unknown'` for its own layer; report it, do not guess. An unresolved extra guard does not erase an independently established requirement: a global guard that provably enforces auth keeps that requirement, and the extra guard is reported on top of it
    - Determine status code hint:
      - Prefer explicit `@HttpCode(<code>)`
      - Else use NestJS defaults (GET/PUT/PATCH 200, POST 201, DELETE 200 unless overridden)
@@ -170,21 +173,12 @@ Adapter strategy:
 
 ## Cross-Adapter Normalization Rules
 
-- Normalize every route to `/<segment>` form and path params to `:param` style.
-- Build a stable identity key per route: `<METHOD> <normalized-path>`.
+- Normalize every route to `/<segment>` form and path params to `:param` style. Include the effective prefix exactly once.
+- Build a stable identity key per route: `<METHOD> <normalized-path>`. Identity is only method + structure; auth, status, body, and response are contract fields compared separately (see SKILL.md Phase 2).
 - Use explicit status code hints from source when present; only fall back to framework defaults when absent.
 - Keep module mapping deterministic so update mode can preserve unchanged files.
 
 ## Cross-Adapter File Naming Rules
 
 - Generate endpoint file names as `<METHOD>.<name>.bru` where `<name>` is deterministic kebab-case.
-- Naming priority:
-  1. Adapter-provided operation identifier (`operationId` or equivalent)
-  2. Semantic derivation from method + normalized path
-- Semantic defaults:
-  - `GET /resources` -> `list-resources`
-  - `GET /resources/:id` -> `resource-by-id`
-  - `POST /resources` -> `create-resource`
-  - `PUT|PATCH /resources/:id` -> `update-resource`
-  - `DELETE /resources/:id` -> `delete-resource`
-- If two routes in the same module still collide after normalization, append a stable suffix from the terminal static segment.
+- The canonical naming and collision algorithm lives in SKILL.md Phase 4 step 4. Adapters supply the operation identifier (`operationId` or equivalent) and the handler name; they do not define their own collision rules.

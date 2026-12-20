@@ -45,16 +45,18 @@ This skill augments the host workflow with grounding rules, role routing, and ou
 ## Procedure
 
 1. Confirm the user wants grounded contribution extraction rather than polished writing.
-2. Require explicit role selection: `developer`, `planner`, or `designer`.
-3. For `developer`, read `references/developer-extraction-rules.md` and `templates/developer-project-contributions.md`.
-4. For `planner`, read `references/planner-extraction-rules.md` and `templates/nondeveloper-project-contributions.md`.
-5. For `designer`, read `references/designer-extraction-rules.md` and `templates/nondeveloper-project-contributions.md`.
-6. Collect evidence only from the sources appropriate for the chosen role.
-7. Extract direct work and explicitly supported outcomes without strengthening claims.
-8. Put weak or ambiguous items into the excluded section instead of the main table.
-9. Write exactly one output file:
-   - `experience_output.md` for `developer`
-   - `experience_output_nondeveloper.md` for `planner` or `designer`
+2. Require explicit role selection: `developer`, `planner`, or `designer`. If no role is selected, ask for it and write no output until the user names one.
+3. The selected role's extraction rules file and template file are required. If either is missing or unreadable, report the missing file and stop before extraction or output. Do not substitute another role's rules or template; files of other roles need not be loaded.
+4. For `developer`, read `references/developer-extraction-rules.md` and `templates/developer-project-contributions.md`.
+5. For `planner`, read `references/planner-extraction-rules.md` and `templates/nondeveloper-project-contributions.md`.
+6. For `designer`, read `references/designer-extraction-rules.md` and `templates/nondeveloper-project-contributions.md`.
+7. Collect evidence only from the sources appropriate for the chosen role. If a source is missing or unreadable, report it and state the resulting scope limits; do not invent authorship or impact.
+8. Extract direct work and explicitly supported outcomes without strengthening claims.
+9. Put weak or ambiguous items into the excluded section instead of the main table, and missing or insufficient evidence into the gaps section.
+10. If the role, the required files, or the input scope is unresolved, stop before writing any output. If an output file already exists, keep it unless the user explicitly approves overwriting.
+11. Write exactly one output file:
+    - `experience_output.md` for `developer`
+    - `experience_output_nondeveloper.md` for `planner` or `designer`
 
 ## References
 

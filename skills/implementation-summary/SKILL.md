@@ -43,10 +43,10 @@ This skill augments existing workflows with policy/context/checklist/output-form
 ## Procedure
 
 1. Collect concrete implementation changes.
-2. Confirm verification evidence and limitations.
-3. Fill `templates/handoff-template.md` with actual project details.
+2. Confirm actual verification evidence and limitations. Distinguish checks passed, failed, not run, and inconclusive; do not claim success without evidence.
+3. Fill `templates/handoff-template.md` with actual project details, adapting an existing summary when present. If the template is unavailable, use Delivered, Key Decisions, Verification Evidence, Known Gaps / Follow-ups, and Reviewer Notes.
 4. Remove vague language and keep outcome-focused wording.
-5. Publish summary in the target channel (PR, issue, handoff note).
+5. Return the summary for the target channel. Publish to an external PR or issue only with explicit authorization.
 
 ## References
 

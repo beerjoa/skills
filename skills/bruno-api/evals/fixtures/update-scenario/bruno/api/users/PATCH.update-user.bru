@@ -1,0 +1,34 @@
+meta {
+  name: PATCH /users/:userId
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{base_url}}/users/{{userId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Team-Trace: users-regression
+}
+
+body:json {
+  { "name": "Synthetic Name" }
+}
+
+tests {
+  test("update returns 200 and the new name", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body).to.have.property('name');
+  });
+  test("keeps the team trace header", function () {
+    expect(res.headers).to.have.property('x-team-trace');
+  });
+}
+
+docs {
+  Team note: this request feeds the users regression dashboard. Keep it.
+}
